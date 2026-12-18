@@ -1239,6 +1239,31 @@ if "forecast_result" in st.session_state:
     )
     with st.expander("Feature values used by the model"):
         st.dataframe(result[["grid_lat","grid_lon"]+FEATURES], hide_index=True, **FULL_WIDTH)
+
+    st.markdown("---")
+    st.markdown("### Model performance")
+    st.caption("Held-out chronological test period: 1 September 2021 – 1 October 2026. These are research evaluation results, not performance guarantees for future earthquakes.")
+    performance = pd.DataFrame([
+        {"Model": "Historical prevalence baseline", "Accuracy": 0.917178, "Precision": 0.000000, "Recall": 0.000000, "F1-score": 0.000000, "PR-AUC": 0.082822, "ROC-AUC": 0.500000, "Brier score": 0.076027},
+        {"Model": "Logistic Regression", "Accuracy": 0.929735, "Precision": 0.826087, "Recall": 0.192049, "F1-score": 0.311646, "PR-AUC": 0.505595, "ROC-AUC": 0.873606, "Brier score": 0.056226},
+        {"Model": "Random Forest", "Accuracy": 0.932191, "Precision": 0.822542, "Recall": 0.231132, "F1-score": 0.360863, "PR-AUC": 0.532174, "ROC-AUC": 0.888812, "Brier score": 0.053971},
+    ])
+    st.dataframe(
+        performance.style.format({c: "{:.3f}" for c in performance.columns if c != "Model"}),
+        hide_index=True, **FULL_WIDTH
+    )
+    st.markdown("#### Random Forest at the validation-selected threshold")
+    p1, p2, p3, p4 = st.columns(4)
+    p1.metric("Classification threshold", f"{THRESHOLD:.2%}")
+    p2.metric("Test precision", "52.9%")
+    p3.metric("Test recall", "43.1%")
+    p4.metric("Test F1-score", "0.475")
+    st.info(
+        "The table reports the default 0.50 classification threshold. The Random Forest figures below use "
+        "the separate threshold selected on validation data to maximise F1-score. PR-AUC and ROC-AUC assess "
+        "ranking across thresholds; the Brier score assesses probability error (lower is better). "
+        "Accuracy alone can be misleading because positive grid-cell outcomes are relatively uncommon."
+    )
 else:
     st.info("Choose a data source and forecast origin in the sidebar, then select **Generate forecast**.")
     st.markdown("#### What this application estimates")
