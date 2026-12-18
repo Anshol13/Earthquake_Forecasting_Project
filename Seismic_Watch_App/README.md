@@ -31,6 +31,12 @@ If PowerShell blocks activation, use:
 - **Live USGS API:** retrieves earthquake records for the 365-day history window preceding the selected forecast origin. Requires an internet connection.
 - **Included historical catalogue:** uses the CSV bundled in `data/`. This is useful for offline testing, but dates outside its coverage cannot produce a valid historical forecast.
 
+## Deployment dependency versions
+
+The application requirements pin the numerical and machine-learning libraries used to load the saved Random Forest pipeline. If deploying on Streamlit Community Cloud, set the app's **Main file path** to `Seismic_Watch_App/app.py` so Cloud installs `Seismic_Watch_App/requirements.txt`.
+
+After changing dependencies, allow Streamlit Cloud to rebuild the app. If it continues using an old environment, use the app menu to reboot/redeploy and inspect the deployment logs.
+
 ## Model and feature consistency
 
 The app loads `models/random_forest.joblib` and supplies the ten features in the same order used in the notebook:
