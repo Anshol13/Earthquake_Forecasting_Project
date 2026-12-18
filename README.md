@@ -68,6 +68,25 @@ Earthquake_Forecasting_Project/
 - Plotly
 - USGS Earthquake API
 
+## 3.1 Forecasting workflow
+
+The research workflow converts the earthquake catalogue into time-ordered grid-cell observations, trains and evaluates the models, and then uses the saved Random Forest pipeline in the interactive application.
+
+```mermaid
+flowchart TD
+    A[USGS historical earthquake catalogue] --> B[Data cleaning and validation]
+    B --> C[Divide study region into 289 grid cells]
+    C --> D[Generate rolling 365-day seismicity features]
+    D --> E[Define next-30-day M4+ target]
+    E --> F[Chronological train / validation / test split]
+    F --> G[Train Logistic Regression and Random Forest]
+    G --> H[Evaluate metrics and select threshold on validation data]
+    H --> I[Save trained Random Forest pipeline]
+    I --> J[Seismic Watch Streamlit application]
+    J --> K[Generate grid-cell probability estimates]
+    K --> L[Interactive map, ranked cells and CSV export]
+```
+
 ## 4. Dataset
 
 The project uses historical earthquake records obtained from the United States Geological Survey (USGS).
