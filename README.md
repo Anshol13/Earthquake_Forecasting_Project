@@ -112,6 +112,20 @@ The following approaches are evaluated:
 
 The models are evaluated using chronological data splitting and classification and probability-based performance metrics, including precision, recall, F1-score, ROC-AUC, PR-AUC, Brier score and log loss.
 
+### Final test-set performance
+
+The following results are from the notebook's chronological final test period (2021-09-01 to 2026-10-01). The first table uses the default classification threshold of 0.5.
+
+| Model | Accuracy | Precision | Recall | F1-score | PR-AUC | ROC-AUC | Brier score |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Historical prevalence baseline | 0.9172 | 0.0000 | 0.0000 | 0.0000 | 0.0828 | 0.5000 | 0.0760 |
+| Logistic Regression | 0.9297 | 0.8261 | 0.1920 | 0.3116 | 0.5056 | 0.8736 | 0.0562 |
+| Random Forest | **0.9322** | 0.8225 | 0.2311 | 0.3609 | **0.5322** | **0.8888** | **0.0540** |
+
+Because positive cases are relatively uncommon, accuracy alone is not sufficient to assess model performance. PR-AUC, recall, F1-score and probability calibration metrics are also important.
+
+The Random Forest classification threshold was selected on the validation period by maximising F1-score. At its selected threshold of approximately **0.2471**, it achieved test precision of **0.5294**, recall of **0.4306** and F1-score of **0.4749**. Threshold selection was performed using validation data, not the final test data.
+
 ## 6. Installation Requirements
 
 Install Python 3 and Git, then clone the repository:
