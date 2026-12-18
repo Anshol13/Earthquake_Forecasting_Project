@@ -1368,36 +1368,45 @@ with performance_tab:
 with about_tab:
     st.markdown("### About Seismic Watch")
     st.write(
-        "Seismic Watch is an academic research application that estimates the probability of at least one "
-        "magnitude 4.0 or greater earthquake occurring in each geographical grid cell during a 30-day period."
+        "Seismic Watch is a research prototype exploring whether historical seismicity and geographical "
+        "features can estimate the probability of at least one M4.0+ earthquake in a grid cell over the next 30 days."
     )
-    st.markdown("#### Study design")
+
     d1, d2, d3 = st.columns(3)
-    d1.metric("Grid cells", "289")
-    d2.metric("Historical window", "365 days")
+    d1.metric("Study grid", "289 cells")
+    d2.metric("Observation window", "365 days")
     d3.metric("Forecast horizon", "30 days")
+
     st.markdown(
-        "- **Study region:** 5°–38° N and 67°–100° E (India-centred rectangular region).\n"
-        "- **Grid resolution:** nominally 2° × 2°, with clipped boundary cells.\n"
-        "- **Target:** at least one M4.0+ event in a cell during the next 30 days.\n"
-        "- **Primary data source:** USGS Earthquake Hazards Program.\n"
-        "- **Forecast model:** saved Random Forest pipeline trained using historical seismicity features."
+        "**Study region:** 5°–38° N, 67°–100° E (an India-centred rectangle, not the country's exact political boundary).  "
+        "**Primary data source:** USGS earthquake catalogue."
     )
-    st.markdown("#### Model input features")
-    st.write(
-        "Latitude and longitude of the cell centre; earthquake counts over the preceding 30, 90 and 365 days; "
-        "mean and maximum magnitude; mean depth; days since the last event; and forecast-origin month."
-    )
-    st.markdown("#### Data sources")
     st.markdown(
-        "- [USGS Earthquake Catalogue](https://earthquake.usgs.gov/)\n"
-        "- [USGS Earthquake API](https://earthquake.usgs.gov/fdsnws/event/1/)"
+        "[View the complete research methodology, objectives, results and project documentation on GitHub](https://github.com/Anshol13/Earthquake_Forecasting_Project)"
     )
+
+    with st.expander("Methodology and technical details"):
+        st.markdown(
+            "1. Clean and prepare historical USGS earthquake records.\n"
+            "2. Divide the study region into 289 nominal 2° × 2° grid cells.\n"
+            "3. Calculate ten geographical and historical seismicity features using the preceding 365 days.\n"
+            "4. Define the outcome as at least one M4.0+ event in the following 30 days.\n"
+            "5. Train and evaluate Logistic Regression and Random Forest using chronological data splits.\n"
+            "6. Use the saved Random Forest pipeline to generate the application forecasts."
+        )
+        st.markdown(
+            "**Model inputs:** cell-centre latitude and longitude; event counts over 30, 90 and 365 days; "
+            "mean and maximum magnitude; mean depth; days since the last event; and forecast-origin month."
+        )
+        st.markdown(
+            "**Technology:** Python, Pandas, NumPy, Scikit-learn, Joblib, Streamlit and Plotly.  "
+            "**Live data:** [USGS Earthquake API](https://earthquake.usgs.gov/fdsnws/event/1/)."
+        )
+
     st.warning(
-        "Research prototype only. The application provides model-based probability estimates, not deterministic "
-        "earthquake predictions, official hazard warnings or an operational early-warning service. The model "
-        "was evaluated retrospectively; prospective validation, calibration checks and monitoring for model "
-        "drift are required before operational use."
+        "Research prototype only. Probabilities are model estimates, not deterministic earthquake predictions, "
+        "official warnings or an operational early-warning service. The model was evaluated retrospectively; "
+        "prospective validation, calibration checks and monitoring for model drift are required before operational use."
     )
 
 st.divider()
