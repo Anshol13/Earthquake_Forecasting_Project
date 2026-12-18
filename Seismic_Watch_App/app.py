@@ -1272,10 +1272,56 @@ with performance_tab:
         {"Model": "Logistic Regression", "Accuracy": 0.929735, "Precision": 0.826087, "Recall": 0.192049, "F1-score": 0.311646, "PR-AUC": 0.505595, "ROC-AUC": 0.873606, "Brier score": 0.056226},
         {"Model": "Random Forest", "Accuracy": 0.932191, "Precision": 0.822542, "Recall": 0.231132, "F1-score": 0.360863, "PR-AUC": 0.532174, "ROC-AUC": 0.888812, "Brier score": 0.053971},
     ])
+
+    st.markdown("#### Classification metrics")
+    st.caption("Default classification threshold: 0.50. Higher values indicate better performance.")
+    metric_fig = go.Figure()
+    for metric in ["Accuracy", "Precision", "Recall", "F1-score"]:
+        metric_fig.add_trace(go.Bar(
+            name=metric, x=performance["Model"], y=performance[metric],
+            hovertemplate="%{x}<br>" + metric + ": %{y:.3f}<extra></extra>"
+        ))
+    metric_fig.update_layout(
+        barmode="group", yaxis=dict(title="Score", range=[0, 1], tickformat=".0%"),
+        xaxis_title="", legend_title="Metric", height=430,
+        margin=dict(l=20, r=20, t=35, b=20)
+    )
+    st.plotly_chart(metric_fig, **FULL_WIDTH)
+
+    st.markdown("#### Model discrimination")
+    st.caption("Area under the precision–recall and receiver operating characteristic curves. Higher is better.")
+    auc_fig = go.Figure()
+    for metric in ["PR-AUC", "ROC-AUC"]:
+        auc_fig.add_trace(go.Bar(
+            name=metric, x=performance["Model"], y=performance[metric],
+            hovertemplate="%{x}<br>" + metric + ": %{y:.3f}<extra></extra>"
+        ))
+    auc_fig.update_layout(
+        barmode="group", yaxis=dict(title="Area under curve", range=[0, 1], tickformat=".0%"),
+        xaxis_title="", legend_title="Metric", height=390,
+        margin=dict(l=20, r=20, t=35, b=20)
+    )
+    st.plotly_chart(auc_fig, **FULL_WIDTH)
+
+    st.markdown("#### Probability error")
+    st.caption("Brier score measures the mean squared error of predicted probabilities. Lower is better.")
+    brier_fig = go.Figure(go.Bar(
+        x=performance["Model"], y=performance["Brier score"], name="Brier score",
+        hovertemplate="%{x}<br>Brier score: %{y:.4f}<extra></extra>"
+    ))
+    brier_fig.update_layout(
+        yaxis=dict(title="Brier score (lower is better)", range=[0, 0.09]),
+        xaxis_title="", showlegend=False, height=340,
+        margin=dict(l=20, r=20, t=35, b=20)
+    )
+    st.plotly_chart(brier_fig, **FULL_WIDTH)
+
+    st.markdown("#### Exact test-set metrics")
     st.dataframe(
         performance.style.format({c: "{:.3f}" for c in performance.columns if c != "Model"}),
         hide_index=True, **FULL_WIDTH
     )
+
     st.markdown("#### Random Forest at the validation-selected threshold")
     p1, p2, p3, p4 = st.columns(4)
     p1.metric("Classification threshold", f"{THRESHOLD:.2%}")
@@ -1283,9 +1329,9 @@ with performance_tab:
     p3.metric("Test recall", "43.1%")
     p4.metric("Test F1-score", "0.475")
     st.info(
-        "The comparison table uses the default 0.50 classification threshold. The Random Forest figures above "
-        "use a separate threshold selected on validation data to maximise F1-score. PR-AUC and ROC-AUC assess "
-        "ranking across thresholds; the Brier score measures probability error (lower is better). "
+        "The charts and comparison table use the default 0.50 classification threshold. The Random Forest "
+        "figures above use a separate threshold selected on validation data to maximise F1-score. "
+        "PR-AUC and ROC-AUC assess ranking across thresholds; the Brier score measures probability error. "
         "Accuracy alone can be misleading because positive grid-cell outcomes are relatively uncommon."
     )
 
