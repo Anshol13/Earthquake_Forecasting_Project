@@ -1,0 +1,104 @@
+{
+  "method": "Threshold maximising F1 was selected on a separate validation period. Models were then refitted on all eligible pre-test rows and evaluated once on the untouched final test period.",
+  "validation_start": "2017-07-01T00:00:00+00:00",
+  "validation_end": "2021-08-01T00:00:00+00:00",
+  "validation_training_last_origin": "2017-06-01T00:00:00+00:00",
+  "final_test_start": "2021-09-01T00:00:00+00:00",
+  "final_test_end": "2026-10-01T00:00:00+00:00",
+  "validation_training_rows": 57222,
+  "validation_rows": 14450,
+  "final_training_rows": 71672,
+  "final_test_rows": 17918,
+  "purge_gap_days": 30,
+  "features": [
+    "latitude_center",
+    "longitude_center",
+    "events_previous_30d",
+    "events_previous_90d",
+    "events_previous_365d",
+    "mean_magnitude_previous_365d",
+    "max_magnitude_previous_365d",
+    "mean_depth_previous_365d",
+    "days_since_last_event",
+    "origin_month"
+  ],
+  "models": {
+    "Logistic Regression": {
+      "threshold_selected_on_validation": 0.19276905769950892,
+      "validation_f1_at_selected_threshold": 0.44412050534499464,
+      "validation_precision_at_selected_threshold": 0.4825765575501584,
+      "validation_recall_at_selected_threshold": 0.41134113411341133,
+      "validation_rows": 14450,
+      "validation_prevalence": 0.07688581314878892,
+      "final_test_rows": 17918,
+      "final_test_prevalence": 0.08282174349815828,
+      "final_test_at_selected_threshold": {
+        "precision": 0.48743335872048743,
+        "recall": 0.431266846361186,
+        "f1": 0.4576331784054344,
+        "accuracy": 0.9153365330952116,
+        "confusion_matrix_tn_fp_fn_tp": [
+          15761,
+          673,
+          844,
+          640
+        ]
+      },
+      "final_test_at_0_5": {
+        "precision": 0.8260869565217391,
+        "recall": 0.19204851752021562,
+        "f1": 0.3116457080371788,
+        "accuracy": 0.9297354615470477,
+        "confusion_matrix_tn_fp_fn_tp": [
+          16374,
+          60,
+          1199,
+          285
+        ]
+      },
+      "final_test_pr_auc": 0.5055954305450555,
+      "final_test_roc_auc": 0.8736055674138192,
+      "final_test_brier_score": 0.05622628985422878,
+      "final_test_log_loss": 0.20083979264338392
+    },
+    "Random Forest": {
+      "threshold_selected_on_validation": 0.24707496572090742,
+      "validation_f1_at_selected_threshold": 0.46502463054187143,
+      "validation_precision_at_selected_threshold": 0.5136017410228509,
+      "validation_recall_at_selected_threshold": 0.42484248424842486,
+      "validation_rows": 14450,
+      "validation_prevalence": 0.07688581314878892,
+      "final_test_rows": 17918,
+      "final_test_prevalence": 0.08282174349815828,
+      "final_test_at_selected_threshold": {
+        "precision": 0.5294117647058824,
+        "recall": 0.4305929919137466,
+        "f1": 0.47491638795986624,
+        "accuracy": 0.9211407523161067,
+        "confusion_matrix_tn_fp_fn_tp": [
+          15866,
+          568,
+          845,
+          639
+        ]
+      },
+      "final_test_at_0_5": {
+        "precision": 0.8225419664268585,
+        "recall": 0.23113207547169812,
+        "f1": 0.3608627038400842,
+        "accuracy": 0.932191092755888,
+        "confusion_matrix_tn_fp_fn_tp": [
+          16360,
+          74,
+          1141,
+          343
+        ]
+      },
+      "final_test_pr_auc": 0.532173521915622,
+      "final_test_roc_auc": 0.888812150505149,
+      "final_test_brier_score": 0.05397052482148049,
+      "final_test_log_loss": 0.18751927055112602
+    }
+  },
+  "caution": "F1-based threshold selection balances precision and recall. It is not automatically an operational threshold. This is retrospective academic analysis, not an earthquake early-warning system."
+}

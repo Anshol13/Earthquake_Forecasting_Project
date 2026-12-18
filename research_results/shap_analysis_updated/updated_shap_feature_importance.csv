@@ -1,0 +1,11 @@
+feature,mean_absolute_shap
+events_previous_365d,0.027515506620076315
+mean_depth_previous_365d,0.014157513838805957
+max_magnitude_previous_365d,0.01388698076561712
+latitude_center,0.010514585914554186
+days_since_last_event,0.009559002998371592
+events_previous_90d,0.009228677386567461
+longitude_center,0.008655311283896067
+mean_magnitude_previous_365d,0.008540884087281495
+events_previous_30d,0.005248558707387144
+origin_month,0.001698947175647974

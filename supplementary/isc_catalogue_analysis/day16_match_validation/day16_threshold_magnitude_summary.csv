@@ -1,0 +1,4 @@
+matching_group,maximum_time_difference_seconds,maximum_location_difference_km,candidate_event_pairs,same_type_magnitude_comparison_rows,median_magnitude_difference_isc_minus_usgs,mean_magnitude_difference_isc_minus_usgs,median_absolute_magnitude_difference,within_0_1_magnitude_units,within_0_2_magnitude_units
+strict_10s_10km,10,10,9098,8072,-0.1000000000000005,-0.1505203171456888,0.1000000000000005,3383,4720
+moderate_30s_25km,30,25,16600,15127,-0.1000000000000005,-0.15090236001850993,0.1000000000000005,6137,8554
+broad_120s_50km,120,50,18392,16896,-0.1000000000000005,-0.15095880681818183,0.1000000000000005,6783,9427

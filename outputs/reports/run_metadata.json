@@ -1,0 +1,36 @@
+{
+  "project": "Machine-Learning-Based Probabilistic Earthquake Forecasting",
+  "study_rectangle": {
+    "min_latitude": 5.0,
+    "max_latitude": 38.0,
+    "min_longitude": 67.0,
+    "max_longitude": 100.0
+  },
+  "grid_resolution_degrees": 2.0,
+  "history_days": 365,
+  "forecast_horizon_days": 30,
+  "target": "target_event_m4_next_30d",
+  "features": [
+    "latitude_center",
+    "longitude_center",
+    "events_previous_30d",
+    "events_previous_90d",
+    "events_previous_365d",
+    "mean_magnitude_previous_365d",
+    "max_magnitude_previous_365d",
+    "mean_depth_previous_365d",
+    "days_since_last_event",
+    "origin_month"
+  ],
+  "random_state": 42,
+  "training_rows": 71672,
+  "test_rows": 17918,
+  "test_start": "2021-09-01 00:00:00+00:00",
+  "test_end": "2026-10-01 00:00:00+00:00",
+  "test_prevalence": 0.08282174349815828,
+  "models": [
+    "Logistic Regression",
+    "Random Forest"
+  ],
+  "scope_note": "Retrospective probability-based research; not operational earthquake early warning."
+}

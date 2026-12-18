@@ -1,0 +1,16 @@
+{
+  "input_candidate_pairs": 18392,
+  "same_type_magnitude_comparison_rows": 16896,
+  "exact_time_and_location_pairs": 27,
+  "strict_candidate_pairs": 9098,
+  "moderate_candidate_pairs": 16600,
+  "broad_candidate_pairs": 18392,
+  "strict_same_type_magnitude_rows": 8072,
+  "moderate_same_type_magnitude_rows": 15127,
+  "broad_same_type_magnitude_rows": 16896,
+  "interpretation_warning": "These remain candidate matches. The checks compare event time, location, agency and same-label magnitude values; they do not prove that every pair is the same physical earthquake or that the catalogues are independent.",
+  "input_files": {
+    "day13_matches": "C:\\Users\\Lenovo\\Desktop\\Machine Learning\\Next-Gen\\india_seismic_intelligence_day1\\outputs\\day13_isc_usgs_comparison\\day13_candidate_matches.csv",
+    "day14_same_type_magnitudes": "C:\\Users\\Lenovo\\Desktop\\Machine Learning\\Next-Gen\\india_seismic_intelligence_day1\\outputs\\day14_magnitude_review\\day14_same_type_magnitude_comparison.csv"
+  }
+}

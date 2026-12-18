@@ -1,0 +1,4 @@
+magnitude_agency,same_type_measurement_pairs,median_difference_isc_minus_usgs,mean_difference_isc_minus_usgs,median_absolute_difference,exact_magnitude_agreement
+BKK,1,0.6000000000000005,0.6000000000000005,0.6000000000000005,0
+ISC,16867,-0.1000000000000005,-0.15125392778798838,0.1000000000000005,3122
+NEIC,28,0.0,0.0,0.0,28

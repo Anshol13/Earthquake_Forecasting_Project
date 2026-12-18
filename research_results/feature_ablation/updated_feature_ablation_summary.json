@@ -1,0 +1,183 @@
+{
+  "experiment": "Updated feature ablation on corrected forecasting dataset",
+  "dataset": "C:\\Users\\Lenovo\\Desktop\\Machine Learning\\Next-Gen\\india_seismic_intelligence_day1\\data\\processed\\forecasting_dataset.csv",
+  "target": "target_event_m4_next_30d",
+  "grid_resolution_degrees": 2.0,
+  "forecast_horizon_days": 30,
+  "test_start_utc": "2021-09-01T00:00:00+00:00",
+  "last_training_origin_utc": "2021-08-01T00:00:00+00:00",
+  "training_rows": 71672,
+  "test_rows": 17918,
+  "training_prevalence": 0.07475722736912602,
+  "test_prevalence": 0.08282174349815828,
+  "purge_gap_days": 30,
+  "model": {
+    "name": "Random Forest",
+    "n_estimators": 200,
+    "max_depth": 12,
+    "min_samples_leaf": 5,
+    "max_features": "sqrt",
+    "random_state": 42
+  },
+  "feature_groups": {
+    "Full model": [
+      "latitude_center",
+      "longitude_center",
+      "events_previous_30d",
+      "events_previous_90d",
+      "events_previous_365d",
+      "mean_magnitude_previous_365d",
+      "max_magnitude_previous_365d",
+      "mean_depth_previous_365d",
+      "days_since_last_event",
+      "origin_month"
+    ],
+    "Without geography": [
+      "events_previous_30d",
+      "events_previous_90d",
+      "events_previous_365d",
+      "mean_magnitude_previous_365d",
+      "max_magnitude_previous_365d",
+      "mean_depth_previous_365d",
+      "days_since_last_event",
+      "origin_month"
+    ],
+    "Without historical seismicity": [
+      "latitude_center",
+      "longitude_center",
+      "origin_month"
+    ],
+    "Historical seismicity only": [
+      "events_previous_30d",
+      "events_previous_90d",
+      "events_previous_365d",
+      "mean_magnitude_previous_365d",
+      "max_magnitude_previous_365d",
+      "mean_depth_previous_365d",
+      "days_since_last_event"
+    ],
+    "Geography only": [
+      "latitude_center",
+      "longitude_center"
+    ]
+  },
+  "results": [
+    {
+      "model": "Random Forest",
+      "feature_group": "Full model",
+      "number_of_features": 10,
+      "features": "latitude_center;longitude_center;events_previous_30d;events_previous_90d;events_previous_365d;mean_magnitude_previous_365d;max_magnitude_previous_365d;mean_depth_previous_365d;days_since_last_event;origin_month",
+      "accuracy_at_0_5": 0.932191092755888,
+      "precision_at_0_5": 0.8225419664268585,
+      "recall_at_0_5": 0.23113207547169812,
+      "f1_at_0_5": 0.3608627038400842,
+      "pr_auc_average_precision": 0.532173521915622,
+      "roc_auc": 0.888812150505149,
+      "brier_score": 0.05397052482148049,
+      "log_loss": 0.18751927055112602,
+      "mean_predicted_probability": 0.07395739885878397,
+      "positive_prevalence": 0.08282174349815828,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16360,
+        74,
+        1141,
+        343
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "feature_group": "Without geography",
+      "number_of_features": 8,
+      "features": "events_previous_30d;events_previous_90d;events_previous_365d;mean_magnitude_previous_365d;max_magnitude_previous_365d;mean_depth_previous_365d;days_since_last_event;origin_month",
+      "accuracy_at_0_5": 0.9306842281504633,
+      "precision_at_0_5": 0.7965686274509803,
+      "recall_at_0_5": 0.21900269541778974,
+      "f1_at_0_5": 0.34355179704016914,
+      "pr_auc_average_precision": 0.5191794582915842,
+      "roc_auc": 0.8572637564880119,
+      "brier_score": 0.05474045907073705,
+      "log_loss": 0.19741352631278228,
+      "mean_predicted_probability": 0.07251075937536376,
+      "positive_prevalence": 0.08282174349815828,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16351,
+        83,
+        1159,
+        325
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "feature_group": "Without historical seismicity",
+      "number_of_features": 3,
+      "features": "latitude_center;longitude_center;origin_month",
+      "accuracy_at_0_5": 0.9299587007478514,
+      "precision_at_0_5": 0.8119891008174387,
+      "recall_at_0_5": 0.20080862533692723,
+      "f1_at_0_5": 0.32198811453268505,
+      "pr_auc_average_precision": 0.4936772430839294,
+      "roc_auc": 0.8756282378554486,
+      "brier_score": 0.056195434454307726,
+      "log_loss": 0.19966985991081343,
+      "mean_predicted_probability": 0.0747175714266776,
+      "positive_prevalence": 0.08282174349815828,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16365,
+        69,
+        1186,
+        298
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "feature_group": "Historical seismicity only",
+      "number_of_features": 7,
+      "features": "events_previous_30d;events_previous_90d;events_previous_365d;mean_magnitude_previous_365d;max_magnitude_previous_365d;mean_depth_previous_365d;days_since_last_event",
+      "accuracy_at_0_5": 0.9311307065520705,
+      "precision_at_0_5": 0.8063725490196079,
+      "recall_at_0_5": 0.22169811320754718,
+      "f1_at_0_5": 0.3477801268498943,
+      "pr_auc_average_precision": 0.5138269547969407,
+      "roc_auc": 0.8565621630522745,
+      "brier_score": 0.05479483851808834,
+      "log_loss": 0.19754296070197816,
+      "mean_predicted_probability": 0.07255922055873008,
+      "positive_prevalence": 0.08282174349815828,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16355,
+        79,
+        1155,
+        329
+      ]
+    },
+    {
+      "model": "Random Forest",
+      "feature_group": "Geography only",
+      "number_of_features": 2,
+      "features": "latitude_center;longitude_center",
+      "accuracy_at_0_5": 0.9296796517468467,
+      "precision_at_0_5": 0.8010752688172043,
+      "recall_at_0_5": 0.20080862533692723,
+      "f1_at_0_5": 0.32112068965517243,
+      "pr_auc_average_precision": 0.5049337782022792,
+      "roc_auc": 0.8871457405215079,
+      "brier_score": 0.05527015572567678,
+      "log_loss": 0.19424329682956704,
+      "mean_predicted_probability": 0.07470853579638138,
+      "positive_prevalence": 0.08282174349815828,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16360,
+        74,
+        1186,
+        298
+      ]
+    }
+  ],
+  "interpretation_cautions": [
+    "Feature ablation measures predictive contribution within this dataset and split; it does not establish cause and effect.",
+    "The geographic and historical groups may contain related information.",
+    "A single chronological test period does not establish performance across every future period.",
+    "The study area is a broad India-centred rectangle, not the exact political boundary of India.",
+    "This is retrospective academic forecasting, not an operational earthquake warning system."
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "purpose": "Compare same-label ISC and USGS magnitude measurements across matching thresholds and magnitude ranges.",
+  "input_candidate_pairs": 18392,
+  "input_same_type_magnitude_rows": 16896,
+  "magnitude_difference_definition": "ISC magnitude minus USGS magnitude",
+  "magnitude_bins": "<3.0, 3.0-3.9, 4.0-4.9, 5.0-5.9, >=6.0; bins use the USGS magnitude.",
+  "groups": {
+    "strict_10s_10km": {
+      "time_limit_seconds": 10,
+      "distance_limit_km": 10,
+      "candidate_event_pairs": 9098,
+      "same_type_magnitude_comparison_rows": 8072,
+      "median_difference_isc_minus_usgs": -0.1000000000000005,
+      "mean_difference_isc_minus_usgs": -0.1505203171456888,
+      "median_absolute_difference": 0.1000000000000005,
+      "mean_absolute_difference": 0.18842913776015857,
+      "within_0_1_magnitude_pct": 41.91030723488603,
+      "within_0_2_magnitude_pct": 58.47373637264618,
+      "magnitude_type_counts": {
+        "MB": 8064,
+        "ML": 4,
+        "MS": 4
+      }
+    },
+    "moderate_30s_25km": {
+      "time_limit_seconds": 30,
+      "distance_limit_km": 25,
+      "candidate_event_pairs": 16600,
+      "same_type_magnitude_comparison_rows": 15127,
+      "median_difference_isc_minus_usgs": -0.1000000000000005,
+      "mean_difference_isc_minus_usgs": -0.15090236001850993,
+      "median_absolute_difference": 0.1000000000000005,
+      "mean_absolute_difference": 0.1976664242744761,
+      "within_0_1_magnitude_pct": 40.56984200436306,
+      "within_0_2_magnitude_pct": 56.547894493290144,
+      "magnitude_type_counts": {
+        "MB": 15116,
+        "MS": 7,
+        "ML": 4
+      }
+    },
+    "broad_120s_50km": {
+      "time_limit_seconds": 120,
+      "distance_limit_km": 50,
+      "candidate_event_pairs": 18392,
+      "same_type_magnitude_comparison_rows": 16896,
+      "median_difference_isc_minus_usgs": -0.1000000000000005,
+      "mean_difference_isc_minus_usgs": -0.15095880681818183,
+      "median_absolute_difference": 0.1000000000000005,
+      "mean_absolute_difference": 0.20198863636363637,
+      "within_0_1_magnitude_pct": 40.145596590909086,
+      "within_0_2_magnitude_pct": 55.794270833333336,
+      "magnitude_type_counts": {
+        "MB": 16884,
+        "MS": 8,
+        "ML": 4
+      }
+    }
+  },
+  "warnings": [
+    "Same magnitude labels do not guarantee identical measurement methods.",
+    "These are candidate catalogue matches, not independently confirmed identical earthquakes.",
+    "Matched same-type rows are dominated by MB; other magnitude types have very small sample sizes."
+  ]
+}

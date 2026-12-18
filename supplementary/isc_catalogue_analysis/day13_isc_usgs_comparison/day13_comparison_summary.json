@@ -1,0 +1,20 @@
+{
+  "isc_event_records": 46660,
+  "isc_start_utc": "2000-01-01 05:24:36.460000+00:00",
+  "isc_end_utc": "2024-11-29 05:02:57.650000+00:00",
+  "usgs_total_records": 20740,
+  "usgs_records_in_shared_time_period": 19313,
+  "matching_rule": {
+    "maximum_time_difference_seconds": 120,
+    "maximum_location_distance_km": 50,
+    "one_to_one": true,
+    "selection_order": "smallest time difference first, then smallest distance"
+  },
+  "candidate_pairs_before_one_to_one_selection": 19507,
+  "one_to_one_candidate_matches": 18392,
+  "unmatched_usgs_records_in_shared_period": 921,
+  "unmatched_isc_records_in_shared_period": 28268,
+  "matched_time_difference_seconds_median": 1.09,
+  "matched_distance_km_median": 10.093738599131408,
+  "note": "These are candidate matches based on time and location, not confirmed identical events. Magnitude values are retained separately and are not treated as interchangeable."
+}

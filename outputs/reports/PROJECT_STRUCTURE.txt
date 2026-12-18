@@ -1,0 +1,1 @@
+Main workflow: Earthquake_Forecasting.ipynb. Earlier scripts and superseded experiments are retained in archive/. ISC catalogue comparison is supplementary and is not independent validation of the forecasting model.

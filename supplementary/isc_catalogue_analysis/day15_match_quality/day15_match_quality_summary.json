@@ -1,0 +1,32 @@
+{
+  "candidate_pairs_in_day13_file": 18392,
+  "exact_time_and_location_pairs": 27,
+  "strict_10_seconds_10_km_pairs": 9098,
+  "moderate_30_seconds_25_km_pairs": 16600,
+  "broad_120_seconds_50_km_pairs": 18392,
+  "median_time_difference_seconds": 1.09,
+  "median_location_difference_km": 10.094,
+  "origin_agency_counts": {
+    "ISC": 18363,
+    "NEIC": 28,
+    "BKK": 1
+  },
+  "exact_pair_counts_by_origin_agency": {
+    "BKK": 0,
+    "ISC": 0,
+    "NEIC": 27
+  },
+  "same_type_magnitude_comparison_rows": 16896,
+  "magnitude_agency_counts": {
+    "ISC": 16867,
+    "NEIC": 28,
+    "BKK": 1
+  },
+  "important_limitations": [
+    "These are candidate catalogue matches, not confirmed identical earthquakes.",
+    "Time and distance thresholds change the number of candidate matches.",
+    "Same magnitude-type labels do not guarantee identical measurement procedures.",
+    "ISC and USGS may share reporting sources; this is not automatically independent validation.",
+    "Do not merge catalogues or retrain the prediction model based only on this analysis."
+  ]
+}

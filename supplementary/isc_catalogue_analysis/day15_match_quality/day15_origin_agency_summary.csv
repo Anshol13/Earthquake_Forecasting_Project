@@ -1,0 +1,4 @@
+origin_agency,candidate_pairs,exact_time_and_location,strict_10s_10km,moderate_30s_25km,median_time_difference_seconds,median_location_difference_km
+BKK,1,0,1,1,0.156,0.3748508762259432
+ISC,18363,0,9069,16571,1.09,10.103826503693044
+NEIC,28,27,28,28,0.0,0.0

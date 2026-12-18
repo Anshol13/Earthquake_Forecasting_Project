@@ -1,0 +1,22 @@
+{
+  "task": "India boundary classification",
+  "source_catalogue": "/mnt/data/project_final_review/data/processed/earthquake_data_clean.csv",
+  "boundary_file": "/mnt/data/project_final_review/data/raw/geography/india-soi.geojson",
+  "boundary_url": "https://raw.githubusercontent.com/datameet/maps/master/Country/india-soi.geojson",
+  "boundary_credit": "DataMeet India community, india-soi.geojson; source described as Census of India Districts 2011 / Survey of India. See DataMeet maps/Country/README.md for source and licence details.",
+  "grid_degrees": 2.0,
+  "grid_note": "Nominal 2-degree cells; final northern/eastern edge cells are clipped to the configured study rectangle, matching the main forecasting grid.",
+  "study_rectangle": {
+    "min_latitude": 5.0,
+    "max_latitude": 38.0,
+    "min_longitude": 67.0,
+    "max_longitude": 100.0
+  },
+  "event_records_in_rectangle": 20740,
+  "event_records_inside_india": 1778,
+  "event_records_outside_india": 18962,
+  "m4_plus_records_inside_india": 1459,
+  "m4_plus_records_outside_india": 16705,
+  "shapely_version": "2.1.2",
+  "important_note": "Point-in-polygon classification is based on the selected DataMeet Survey of India boundary file. It is a research classification, not a legal determination of disputed territory. Outside India means outside this polygon but still inside the broad study rectangle; it includes neighbouring land and ocean areas."
+}

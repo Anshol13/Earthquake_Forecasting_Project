@@ -1,0 +1,148 @@
+{
+  "input_folder": "C:\\Users\\Lenovo\\Desktop\\Machine Learning\\Next-Gen\\india_seismic_intelligence_day1\\data\\raw\\isc_reviewed",
+  "output_folder": "C:\\Users\\Lenovo\\Desktop\\Machine Learning\\Next-Gen\\india_seismic_intelligence_day1\\data\\processed\\isc_reviewed",
+  "files": {
+    "isc_reviewed_2000.csv": {
+      "valid_event_rows": 1005,
+      "skipped_non_event_lines": 10,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2001.csv": {
+      "valid_event_rows": 1622,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2002.csv": {
+      "valid_event_rows": 1541,
+      "skipped_non_event_lines": 12,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2003.csv": {
+      "valid_event_rows": 1165,
+      "skipped_non_event_lines": 9,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2004.csv": {
+      "valid_event_rows": 2587,
+      "skipped_non_event_lines": 10,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2005.csv": {
+      "valid_event_rows": 5135,
+      "skipped_non_event_lines": 12,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2006.csv": {
+      "valid_event_rows": 1711,
+      "skipped_non_event_lines": 10,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2007.csv": {
+      "valid_event_rows": 1328,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2008.csv": {
+      "valid_event_rows": 2664,
+      "skipped_non_event_lines": 12,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2009.csv": {
+      "valid_event_rows": 2052,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2010.csv": {
+      "valid_event_rows": 2056,
+      "skipped_non_event_lines": 12,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2011.csv": {
+      "valid_event_rows": 1616,
+      "skipped_non_event_lines": 12,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2012.csv": {
+      "valid_event_rows": 2025,
+      "skipped_non_event_lines": 10,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2013.csv": {
+      "valid_event_rows": 1613,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2014.csv": {
+      "valid_event_rows": 1738,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2015.csv": {
+      "valid_event_rows": 2704,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2016.csv": {
+      "valid_event_rows": 1584,
+      "skipped_non_event_lines": 9,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2017.csv": {
+      "valid_event_rows": 1390,
+      "skipped_non_event_lines": 10,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2018.csv": {
+      "valid_event_rows": 1478,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2019.csv": {
+      "valid_event_rows": 1662,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2020.csv": {
+      "valid_event_rows": 1546,
+      "skipped_non_event_lines": 12,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2021.csv": {
+      "valid_event_rows": 1633,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2022.csv": {
+      "valid_event_rows": 1737,
+      "skipped_non_event_lines": 10,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2023.csv": {
+      "valid_event_rows": 1710,
+      "skipped_non_event_lines": 11,
+      "invalid_event_rows": 0
+    },
+    "isc_reviewed_2024.csv": {
+      "valid_event_rows": 1358,
+      "skipped_non_event_lines": 10,
+      "invalid_event_rows": 0
+    }
+  },
+  "invalid_rows": [],
+  "warnings": [],
+  "summary": {
+    "input_files": 25,
+    "valid_event_records": 46660,
+    "magnitude_measurements": 83581,
+    "unique_event_ids": 46660,
+    "duplicate_event_id_rows": 0,
+    "duplicate_event_ids_preview": [],
+    "invalid_event_rows": 0,
+    "warnings": 0
+  },
+  "quality_checks": {
+    "events_missing_coordinates": 0,
+    "events_outside_requested_rectangle": 0,
+    "events_with_no_magnitude_measurement": 0
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "target": "At least one M>=4.0 event in next 30 days within a 2x2 degree cell",
+  "chronological_test_start_utc": "2021-09-01T00:00:00+00:00",
+  "training_rows": 71672,
+  "testing_rows": 17918,
+  "training_positive_prevalence": 0.07475722736912602,
+  "testing_positive_prevalence": 0.08282174349815828,
+  "purge_gap_days": 30,
+  "features": [
+    "latitude_center",
+    "longitude_center",
+    "events_previous_30d",
+    "events_previous_90d",
+    "events_previous_365d",
+    "mean_magnitude_previous_365d",
+    "max_magnitude_previous_365d",
+    "mean_depth_previous_365d",
+    "days_since_last_event",
+    "origin_month"
+  ],
+  "models": {
+    "Historical prevalence baseline": {
+      "accuracy_at_0_5": 0.9171782565018417,
+      "precision_at_0_5": 0.0,
+      "recall_at_0_5": 0.0,
+      "f1_at_0_5": 0.0,
+      "pr_auc_average_precision": 0.08282174349815828,
+      "roc_auc": 0.5,
+      "brier_score": 0.07602733872247898,
+      "log_loss": 0.2860629114788356,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16434,
+        0,
+        1484,
+        0
+      ]
+    },
+    "Logistic Regression": {
+      "accuracy_at_0_5": 0.9297354615470477,
+      "precision_at_0_5": 0.8260869565217391,
+      "recall_at_0_5": 0.19204851752021562,
+      "f1_at_0_5": 0.3116457080371788,
+      "pr_auc_average_precision": 0.5055954305450555,
+      "roc_auc": 0.8736055674138192,
+      "brier_score": 0.05622628985422878,
+      "log_loss": 0.20083979264338392,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16374,
+        60,
+        1199,
+        285
+      ]
+    },
+    "Random Forest": {
+      "accuracy_at_0_5": 0.932191092755888,
+      "precision_at_0_5": 0.8225419664268585,
+      "recall_at_0_5": 0.23113207547169812,
+      "f1_at_0_5": 0.3608627038400842,
+      "pr_auc_average_precision": 0.532173521915622,
+      "roc_auc": 0.888812150505149,
+      "brier_score": 0.05397052482148049,
+      "log_loss": 0.18751927055112602,
+      "confusion_matrix_tn_fp_fn_tp": [
+        16360,
+        74,
+        1141,
+        343
+      ]
+    }
+  },
+  "note": "Classification metrics use probability threshold 0.5. PR-AUC, Brier score and log loss are also reported. Retrospective academic experiment, not operational warning."
+}

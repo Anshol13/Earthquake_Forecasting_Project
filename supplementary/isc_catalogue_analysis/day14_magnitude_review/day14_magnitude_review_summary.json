@@ -1,0 +1,17 @@
+{
+  "isc_event_records": 46660,
+  "isc_magnitude_measurement_rows": 83581,
+  "isc_events_with_magnitude": 46660,
+  "events_with_multiple_magnitude_measurements": 17972,
+  "duplicate_event_magnitude_number_rows": 0,
+  "missing_magnitude_values": 0,
+  "distinct_isc_magnitude_type_labels": 18,
+  "matched_event_pairs_from_day13": 18392,
+  "joined_isc_magnitude_rows_for_matched_events": 24015,
+  "matched_pairs_with_at_least_one_same_type_label": 16896,
+  "same_type_measurement_pairs": 16896,
+  "same_type_magnitude_difference_median": -0.10000000000000053,
+  "same_type_magnitude_difference_mean": -0.15095880681818183,
+  "same_type_absolute_difference_median": 0.10000000000000053,
+  "important_note": "Matching magnitude type labels is a preliminary comparison only. Different agencies and catalogue procedures may still affect values. Do not treat different magnitude scales as interchangeable or merge catalogues based on this report."
+}

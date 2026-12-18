@@ -1,0 +1,4 @@
+geography_class,grid_cells,cells_intersecting_india,cells_with_centre_inside_india
+Boundary-intersecting (centre outside),49,49,0
+India (cell centre inside),74,74,74
+Outside India,166,0,0
