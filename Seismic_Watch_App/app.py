@@ -1150,13 +1150,14 @@ with st.sidebar:
     show_events = st.checkbox("Show M4+ earthquakes of the past 365 days", value=False)
     run = st.button("Generate forecast", type="primary", **FULL_WIDTH)
 
+# Generate the forecast before rendering the navigation tabs. The result is retained
+# in session state, so switching tabs does not discard the latest forecast.
 st.markdown("### Forecast overview")
 st.write("Generate a probability estimate for each of the 289 grid cells using the preceding 365 days of recorded seismicity.")
 
 if run:
     origin = pd.Timestamp(forecast_date, tz="UTC")
     start = origin - pd.Timedelta(days=365)
-    end = origin - pd.Timedelta(seconds=1)
     try:
         with st.spinner("Retrieving earthquake records and calculating grid-cell features..."):
             if mode == "Live USGS API":
@@ -1167,7 +1168,6 @@ if run:
                 data_source = "Included historical catalogue"
             features, history = build_features(catalogue, origin)
             model = load_model()
-            # Keep inference inputs numeric and in the exact training feature order.
             model_input = features[FEATURES].apply(pd.to_numeric, errors="coerce").astype(np.float64)
             if model_input.isna().any().any():
                 missing_cols = model_input.columns[model_input.isna().any()].tolist()
@@ -1175,7 +1175,7 @@ if run:
             features["probability"] = model.predict_proba(model_input)[:, 1]
             features["threshold_flag"] = features["probability"] >= THRESHOLD
             features["forecast_origin"] = origin
-            features["forecast_window_end"] = origin + pd.Timedelta(days=30)
+            features["forecast_window_end"] = origin + pd.Timedelta(days=HORIZON_DAYS)
             st.session_state["forecast_result"] = features
             st.session_state["forecast_meta"] = {
                 "origin": str(origin.date()), "source": data_source,
@@ -1183,66 +1183,90 @@ if run:
                 "history_end": str((origin-pd.Timedelta(days=1)).date())
             }
             st.session_state["forecast_events"] = history.loc[
-                history["magnitude"] >= TARGET_MAG, ["event_time", "latitude", "longitude", "depth_km", "magnitude"]
+                history["magnitude"] >= TARGET_MAG,
+                ["event_time", "latitude", "longitude", "depth_km", "magnitude"]
             ].reset_index(drop=True)
     except Exception as exc:
         st.error(f"Forecast could not be generated: {exc}")
         st.info("Check your internet connection (Live USGS mode), selected date, and installed package versions. No forecast has been fabricated.")
 
-if "forecast_result" in st.session_state:
-    result = st.session_state["forecast_result"].copy()
-    meta = st.session_state["forecast_meta"]
-    st.success(f"Forecast generated for origin {meta['origin']} using {meta['source']}.")
-    c1,c2,c3,c4 = st.columns(4)
-    c1.metric("Grid cells", f"{len(result):,}")
-    c2.metric("Historical events", f"{meta['events']:,}")
-    c3.metric("Highest cell probability", f"{result.probability.max():.1%}")
-    c4.metric("Cells above selected threshold", f"{int(result.threshold_flag.sum())}")
-    st.caption(
-        f"Historical observation window: {meta['history_start']} to {meta['history_end']} (UTC) · "
-        f"Forecast origin: {meta['origin']} (UTC) · Forecast horizon: the 30-day period beginning at the forecast origin."
-    )
-    st.info(
-        f"**How to interpret the threshold:** Cells with an estimated probability of **{THRESHOLD:.2%} or higher** "
-        "are flagged for review. This is the Random Forest's validation-selected classification threshold, "
-        "not an official earthquake-warning level or a guarantee that an event will occur. "
-        "The displayed probabilities are model estimates, not deterministic predictions."
-    )
-    st.markdown("### Interactive probability map")
-    st.caption("Each outlined cell is coloured by its estimated probability of at least one M4+ earthquake in the next 30 days. Hover over a cell for its values.")
-    events = st.session_state.get("forecast_events") if show_events else None
-    st.plotly_chart(
-        probability_map(result, relative_scale=scale_mode.startswith("Relative"), events=events),
-        config={"scrollZoom": True, "displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]},
-        **FULL_WIDTH,
-    )
-    st.caption("Scroll to zoom, drag to pan, double-click to reset. Bold black outlines mark cells at or above the 0.247 classification threshold. "
-               "India's outline follows the Survey of India boundary; neighbouring borders are from Natural Earth. Cells are a 2° research grid, not administrative areas.")
-    st.markdown("### Highest estimated probabilities")
-    display = result.sort_values("probability", ascending=False)[[
-        "grid_lat","grid_lon","latitude_center","longitude_center",
-        "events_previous_365d","max_magnitude_previous_365d","probability","threshold_flag"
-    ]].head(15).copy()
-    display["probability"] = display["probability"].map(lambda x: f"{x:.2%}")
-    display = display.rename(columns={
-        "grid_lat":"Cell south edge","grid_lon":"Cell west edge",
-        "latitude_center":"Centre latitude","longitude_center":"Centre longitude",
-        "events_previous_365d":"Events (365d)","max_magnitude_previous_365d":"Maximum magnitude",
-        "probability":"Estimated probability","threshold_flag":"Above 0.247 threshold"
-    })
-    st.dataframe(display, hide_index=True, **FULL_WIDTH)
-    st.download_button(
-        "Download all 289 forecast probabilities (CSV)",
-        result.to_csv(index=False).encode("utf-8"),
-        file_name=f"earthquake_forecast_{meta['origin']}.csv",
-        mime="text/csv"
-    )
-    with st.expander("Feature values used by the model"):
-        st.dataframe(result[["grid_lat","grid_lon"]+FEATURES], hide_index=True, **FULL_WIDTH)
+forecast_tab, performance_tab, about_tab = st.tabs([
+    "🌍 Forecast Dashboard", "📊 Model Performance", "ℹ️ About the Project"
+])
 
-    st.markdown("---")
+with forecast_tab:
+    if "forecast_result" in st.session_state:
+        result = st.session_state["forecast_result"].copy()
+        meta = st.session_state["forecast_meta"]
+        st.success(f"Forecast generated for origin {meta['origin']} using {meta['source']}.")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Grid cells", f"{len(result):,}")
+        c2.metric("Historical events", f"{meta['events']:,}")
+        c3.metric("Highest cell probability", f"{result.probability.max():.1%}")
+        c4.metric("Cells above selected threshold", f"{int(result.threshold_flag.sum())}")
+        st.caption(
+            f"Historical observation window: {meta['history_start']} to {meta['history_end']} (UTC) · "
+            f"Forecast origin: {meta['origin']} (UTC) · Forecast horizon: 30 days."
+        )
+        st.info(
+            f"**Threshold interpretation:** Cells with an estimated probability of **{THRESHOLD:.2%} or higher** "
+            "are flagged for review. This is a validation-selected classification threshold, not an official "
+            "earthquake-warning level or a guarantee that an event will occur."
+        )
+        st.markdown("### Interactive probability map")
+        st.caption("Each cell is coloured by its estimated probability of at least one M4+ earthquake in the next 30 days. Hover over a cell for its values.")
+        events = st.session_state.get("forecast_events") if show_events else None
+        st.plotly_chart(
+            probability_map(result, relative_scale=scale_mode.startswith("Relative"), events=events),
+            config={"scrollZoom": True, "displaylogo": False, "modeBarButtonsToRemove": ["lasso2d", "select2d"]},
+            **FULL_WIDTH,
+        )
+        st.caption(
+            "Scroll to zoom, drag to pan, double-click to reset. Bold black outlines mark cells at or above "
+            "the 0.247 classification threshold. India's outline follows the Survey of India boundary; "
+            "neighbouring borders are from Natural Earth. Cells are a 2° research grid, not administrative areas."
+        )
+        st.markdown("### Highest estimated probabilities")
+        display = result.sort_values("probability", ascending=False)[[
+            "grid_lat", "grid_lon", "latitude_center", "longitude_center",
+            "events_previous_365d", "max_magnitude_previous_365d", "probability", "threshold_flag"
+        ]].head(15).copy()
+        display["probability"] = display["probability"].map(lambda x: f"{x:.2%}")
+        display = display.rename(columns={
+            "grid_lat": "Cell south edge", "grid_lon": "Cell west edge",
+            "latitude_center": "Centre latitude", "longitude_center": "Centre longitude",
+            "events_previous_365d": "Events (365d)", "max_magnitude_previous_365d": "Maximum magnitude",
+            "probability": "Estimated probability", "threshold_flag": "Above 0.247 threshold"
+        })
+        st.dataframe(display, hide_index=True, **FULL_WIDTH)
+        st.download_button(
+            "Download all 289 forecast probabilities (CSV)",
+            result.to_csv(index=False).encode("utf-8"),
+            file_name=f"earthquake_forecast_{meta['origin']}.csv",
+            mime="text/csv"
+        )
+        with st.expander("Feature values used by the model"):
+            st.dataframe(result[["grid_lat", "grid_lon"] + FEATURES], hide_index=True, **FULL_WIDTH)
+    else:
+        st.info("Choose a data source and forecast origin in the sidebar, then select **Generate forecast**.")
+        st.markdown("#### What this application estimates")
+        a, b, c = st.columns(3)
+        a.metric("Study grid", "289 cells")
+        b.metric("Historical window", "365 days")
+        c.metric("Forecast horizon", "30 days")
+        st.markdown(
+            "**Target:** whether at least one earthquake of magnitude 4.0 or higher occurs in a grid cell "
+            "during the next 30 days.\n\n"
+            "**Study region:** 5°–38° N and 67°–100° E. This is an India-centred rectangle, not India's "
+            "political boundary."
+        )
+
+with performance_tab:
     st.markdown("### Model performance")
-    st.caption("Held-out chronological test period: 1 September 2021 – 1 October 2026. These are research evaluation results, not performance guarantees for future earthquakes.")
+    st.caption(
+        "Held-out chronological test period: 1 September 2021 – 1 October 2026. "
+        "These are retrospective research results, not guarantees of future performance."
+    )
     performance = pd.DataFrame([
         {"Model": "Historical prevalence baseline", "Accuracy": 0.917178, "Precision": 0.000000, "Recall": 0.000000, "F1-score": 0.000000, "PR-AUC": 0.082822, "ROC-AUC": 0.500000, "Brier score": 0.076027},
         {"Model": "Logistic Regression", "Accuracy": 0.929735, "Precision": 0.826087, "Recall": 0.192049, "F1-score": 0.311646, "PR-AUC": 0.505595, "ROC-AUC": 0.873606, "Brier score": 0.056226},
@@ -1259,30 +1283,46 @@ if "forecast_result" in st.session_state:
     p3.metric("Test recall", "43.1%")
     p4.metric("Test F1-score", "0.475")
     st.info(
-        "The table reports the default 0.50 classification threshold. The Random Forest figures below use "
-        "the separate threshold selected on validation data to maximise F1-score. PR-AUC and ROC-AUC assess "
-        "ranking across thresholds; the Brier score assesses probability error (lower is better). "
+        "The comparison table uses the default 0.50 classification threshold. The Random Forest figures above "
+        "use a separate threshold selected on validation data to maximise F1-score. PR-AUC and ROC-AUC assess "
+        "ranking across thresholds; the Brier score measures probability error (lower is better). "
         "Accuracy alone can be misleading because positive grid-cell outcomes are relatively uncommon."
     )
-else:
-    st.info("Choose a data source and forecast origin in the sidebar, then select **Generate forecast**.")
-    st.markdown("#### What this application estimates")
-    a,b,c = st.columns(3)
-    a.metric("Study grid", "289 cells")
-    b.metric("Historical window", "365 days")
-    c.metric("Forecast horizon", "30 days")
-    st.markdown("""
-    **Model:** saved Random Forest pipeline from the research project.
 
-    **Target:** whether at least one earthquake of magnitude 4.0 or higher occurs in a grid cell during the next 30 days.
-
-    **Study region:** 5°–38° N and 67°–100° E. This is an India-centred rectangle, not India's political boundary.
-    """)
+with about_tab:
+    st.markdown("### About Seismic Watch")
+    st.write(
+        "Seismic Watch is an academic research application that estimates the probability of at least one "
+        "magnitude 4.0 or greater earthquake occurring in each geographical grid cell during a 30-day period."
+    )
+    st.markdown("#### Study design")
+    d1, d2, d3 = st.columns(3)
+    d1.metric("Grid cells", "289")
+    d2.metric("Historical window", "365 days")
+    d3.metric("Forecast horizon", "30 days")
+    st.markdown(
+        "- **Study region:** 5°–38° N and 67°–100° E (India-centred rectangular region).\n"
+        "- **Grid resolution:** nominally 2° × 2°, with clipped boundary cells.\n"
+        "- **Target:** at least one M4.0+ event in a cell during the next 30 days.\n"
+        "- **Primary data source:** USGS Earthquake Hazards Program.\n"
+        "- **Forecast model:** saved Random Forest pipeline trained using historical seismicity features."
+    )
+    st.markdown("#### Model input features")
+    st.write(
+        "Latitude and longitude of the cell centre; earthquake counts over the preceding 30, 90 and 365 days; "
+        "mean and maximum magnitude; mean depth; days since the last event; and forecast-origin month."
+    )
+    st.markdown("#### Data sources")
+    st.markdown(
+        "- [USGS Earthquake Catalogue](https://earthquake.usgs.gov/)\n"
+        "- [USGS Earthquake API](https://earthquake.usgs.gov/fdsnws/event/1/)"
+    )
+    st.warning(
+        "Research prototype only. The application provides model-based probability estimates, not deterministic "
+        "earthquake predictions, official hazard warnings or an operational early-warning service. The model "
+        "was evaluated retrospectively; prospective validation, calibration checks and monitoring for model "
+        "drift are required before operational use."
+    )
 
 st.divider()
-st.warning(
-    "Research prototype only. These are model-based probability estimates, not deterministic earthquake predictions, "
-    "official hazard warnings, or an operational early-warning service. Performance was evaluated retrospectively; "
-    "live forecasts require prospective validation and may be affected by catalogue completeness and model drift."
-)
-st.caption("Data source: USGS Earthquake Hazards Program when Live USGS API is selected. Model: Random Forest trained on the included historical research dataset.")
+st.caption("Seismic Watch · Academic research prototype · USGS earthquake catalogue")
