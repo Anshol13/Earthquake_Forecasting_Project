@@ -1198,7 +1198,16 @@ if "forecast_result" in st.session_state:
     c2.metric("Historical events", f"{meta['events']:,}")
     c3.metric("Highest cell probability", f"{result.probability.max():.1%}")
     c4.metric("Cells above selected threshold", f"{int(result.threshold_flag.sum())}")
-    st.caption(f"Observation window: {meta['history_start']} to {meta['history_end']} · Forecast window: {meta['origin']} to 30 days later.")
+    st.caption(
+        f"Historical observation window: {meta['history_start']} to {meta['history_end']} (UTC) · "
+        f"Forecast origin: {meta['origin']} (UTC) · Forecast horizon: the 30-day period beginning at the forecast origin."
+    )
+    st.info(
+        f"**How to interpret the threshold:** Cells with an estimated probability of **{THRESHOLD:.2%} or higher** "
+        "are flagged for review. This is the Random Forest's validation-selected classification threshold, "
+        "not an official earthquake-warning level or a guarantee that an event will occur. "
+        "The displayed probabilities are model estimates, not deterministic predictions."
+    )
     st.markdown("### Interactive probability map")
     st.caption("Each outlined cell is coloured by its estimated probability of at least one M4+ earthquake in the next 30 days. Hover over a cell for its values.")
     events = st.session_state.get("forecast_events") if show_events else None
