@@ -1322,6 +1322,36 @@ with performance_tab:
         hide_index=True, **FULL_WIDTH
     )
 
+    st.markdown("#### Which features influence the Random Forest?")
+    st.caption(
+        "Mean absolute SHAP values calculated from a sample of 600 held-out test rows. "
+        "Larger values indicate a greater average contribution to the model output; they do not establish causation."
+    )
+    shap_importance = pd.DataFrame([
+        {"Feature": "Events in previous 365 days", "Mean |SHAP value|": 0.027516},
+        {"Feature": "Mean depth in previous 365 days", "Mean |SHAP value|": 0.014158},
+        {"Feature": "Maximum magnitude in previous 365 days", "Mean |SHAP value|": 0.013887},
+        {"Feature": "Latitude of grid-cell centre", "Mean |SHAP value|": 0.010515},
+        {"Feature": "Days since last event", "Mean |SHAP value|": 0.009559},
+    ]).sort_values("Mean |SHAP value|", ascending=True)
+    shap_fig = go.Figure(go.Bar(
+        x=shap_importance["Mean |SHAP value|"],
+        y=shap_importance["Feature"],
+        orientation="h",
+        hovertemplate="%{y}<br>Mean |SHAP value|: %{x:.5f}<extra></extra>"
+    ))
+    shap_fig.update_layout(
+        xaxis_title="Mean absolute SHAP value",
+        yaxis_title="",
+        height=390,
+        margin=dict(l=20, r=20, t=25, b=20)
+    )
+    st.plotly_chart(shap_fig, **FULL_WIDTH)
+    st.info(
+        "SHAP values describe how the fitted model uses features when producing predictions. "
+        "They are model explanations, not evidence that a feature physically causes earthquakes."
+    )
+
     st.markdown("#### Random Forest at the validation-selected threshold")
     p1, p2, p3, p4 = st.columns(4)
     p1.metric("Classification threshold", f"{THRESHOLD:.2%}")
